@@ -105,6 +105,10 @@
   map.innerHTML = '<div class="journey-heading"><div><p class="journey-kicker">YOUR READING JOURNEY</p><h2>Explore the path</h2><p class="journey-hint">Follow the trail from one stop to the next. Choose any stop to explore.</p></div><span class="journey-count" id="journey-count">Stop 1 of 9</span></div><div class="journey-landscape"><div class="journey-route" id="journey-route"></div><span class="map-decoration map-mountain" aria-hidden="true">▲</span><span class="map-decoration map-sun" aria-hidden="true"></span><span class="map-decoration map-tree tree-one" aria-hidden="true">♠</span><span class="map-decoration map-tree tree-two" aria-hidden="true">♠</span><span class="map-decoration map-tree tree-three" aria-hidden="true">♠</span><span class="map-compass" aria-hidden="true">N<br>✦</span></div>';
   $('.reading-paper').before(map);
   const route = $('#journey-route', map);
+  const trail = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  trail.setAttribute('class','journey-trail'); trail.setAttribute('viewBox','0 0 1000 600'); trail.setAttribute('preserveAspectRatio','none'); trail.setAttribute('aria-hidden','true');
+  trail.innerHTML = '<path class="trail-shadow" d="M165 100 H835 C930 100 930 300 835 300 H165 C65 300 65 500 165 500 H835"/><path class="trail-edge" d="M165 100 H835 C930 100 930 300 835 300 H165 C65 300 65 500 165 500 H835"/><path class="trail-center" d="M165 100 H835 C930 100 930 300 835 300 H165 C65 300 65 500 165 500 H835"/>';
+  route.append(trail);
   const nodes = sections.map((section, i) => {
     const heading = $('h2', section);
     const label = heading.textContent.trim();
