@@ -68,7 +68,7 @@
       saveProgress();
       if(focus){const heading=$('h2',sections[current]);heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'auto'});}
     }
-    function hashSection(){const match=/^#section-(\\d+)$/.exec(location.hash);const i=match?Number(match[1])-1:-1;return i>=0&&i<sections.length?i:null;}
+    function hashSection(){const match=/^#section-(\d+)$/.exec(location.hash);const i=match?Number(match[1])-1:-1;return i>=0&&i<sections.length?i:null;}
     document.body.classList.add('enhanced');all('.js-only').forEach(el=>{el.hidden=false;});
     showSection(hashSection()??(Number.isInteger(saved?.section)&&saved.section>=0&&saved.section<sections.length?saved.section:0));
     $('#fallback-contents').hidden=true;
@@ -89,8 +89,8 @@
     all('.bible-link').forEach(link=>link.addEventListener('click',()=>{saveProgress();if(notes.value)saveNotes();}));
     window.addEventListener('pagehide',()=>{stopListening();saveProgress();if(notes.value)saveNotes();});
     $('#print-guide').addEventListener('click',()=>{stopListening();window.print();});
-    window.addEventListener('beforeprint',()=>{$('#printed-notes').textContent=notes.value?`My notes\\n\\n${notes.value}`:'';});
-    if(speechAvailable){$('#listen').hidden=false;$('#listen').addEventListener('click',()=>{if(speaking){stopListening();return;}speaking=true;$('#listen').textContent='Stop listening';$('#listen').setAttribute('aria-pressed','true');const token=++speechToken,copy=sections[current].cloneNode(true);all('details,.external,button',copy).forEach(el=>el.remove());const chunks=(copy.textContent||'').replace(/\\s+/g,' ').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];let i=0;function next(){if(token!==speechToken)return;if(i>=chunks.length){stopListening();return;}const utterance=new SpeechSynthesisUtterance(chunks[i++]);utterance.lang='en-US';utterance.rate=.9;utterance.onend=next;utterance.onerror=event=>{if(token!==speechToken||event.error==='canceled'||event.error==='interrupted')return;stopListening();$('#audio-status').textContent='Read aloud is unavailable right now. You can continue reading below.';};speechSynthesis.speak(utterance);}$('#audio-status').textContent='Read aloud uses your device’s voice.';next();});}
+    window.addEventListener('beforeprint',()=>{$('#printed-notes').textContent=notes.value?`My notes\n\n${notes.value}`:'';});
+    if(speechAvailable){$('#listen').hidden=false;$('#listen').addEventListener('click',()=>{if(speaking){stopListening();return;}speaking=true;$('#listen').textContent='Stop listening';$('#listen').setAttribute('aria-pressed','true');const token=++speechToken,copy=sections[current].cloneNode(true);all('details,.external,button',copy).forEach(el=>el.remove());const chunks=(copy.textContent||'').replace(/\s+/g,' ').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];let i=0;function next(){if(token!==speechToken)return;if(i>=chunks.length){stopListening();return;}const utterance=new SpeechSynthesisUtterance(chunks[i++]);utterance.lang='en-US';utterance.rate=.9;utterance.onend=next;utterance.onerror=event=>{if(token!==speechToken||event.error==='canceled'||event.error==='interrupted')return;stopListening();$('#audio-status').textContent='Read aloud is unavailable right now. You can continue reading below.';};speechSynthesis.speak(utterance);}$('#audio-status').textContent='Read aloud uses your device’s voice.';next();});}
     return;
   }
   const progressKey = `indigenous:${guide}:progress`;
