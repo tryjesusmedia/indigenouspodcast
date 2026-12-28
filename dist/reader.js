@@ -17,6 +17,22 @@
   setSize(size);
   $('#smaller-text')?.addEventListener('click', () => { setSize(sizes[Math.max(0, sizes.indexOf(size) - 1)]); write(prefsKey, size); });
   $('#larger-text')?.addEventListener('click', () => { setSize(sizes[Math.min(sizes.length - 1, sizes.indexOf(size) + 1)]); write(prefsKey, size); });
+  const menuButton = $('#reader-menu-button'), menuPanel = $('#reader-menu');
+  menuButton?.addEventListener('click', () => {
+    const opening = menuPanel.hidden;
+    menuPanel.hidden = !opening;
+    menuButton.setAttribute('aria-expanded', String(opening));
+  });
+  document.addEventListener('click', event => {
+    if (menuPanel && !menuPanel.hidden && !event.target.closest('.reader-menu-wrap')) {
+      menuPanel.hidden = true; menuButton?.setAttribute('aria-expanded','false');
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuPanel && !menuPanel.hidden) {
+      menuPanel.hidden = true; menuButton?.setAttribute('aria-expanded','false'); menuButton?.focus();
+    }
+  });
   const guide = document.body.dataset.guide;
   if (!guide) {
     all('[data-guide-link]').forEach(a => {
@@ -106,8 +122,8 @@
   $('.reading-paper').before(map);
   const route = $('#journey-route', map);
   const trail = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  trail.setAttribute('class','journey-trail'); trail.setAttribute('viewBox','0 0 1000 600'); trail.setAttribute('preserveAspectRatio','none'); trail.setAttribute('aria-hidden','true');
-  trail.innerHTML = '<path class="trail-shadow" d="M165 100 H835 C930 100 930 300 835 300 H165 C65 300 65 500 165 500 H835"/><path class="trail-edge" d="M165 100 H835 C930 100 930 300 835 300 H165 C65 300 65 500 165 500 H835"/><path class="trail-center" d="M165 100 H835 C930 100 930 300 835 300 H165 C65 300 65 500 165 500 H835"/>';
+  trail.setAttribute('class','journey-trail'); trail.setAttribute('viewBox','0 0 1000 1000'); trail.setAttribute('preserveAspectRatio','none'); trail.setAttribute('aria-hidden','true');
+  trail.innerHTML = '<path class="trail-shadow" d="M150 110 C310 35 690 35 850 110 C1010 190 1010 300 850 365 C690 430 310 300 150 365 C-10 430 -10 560 150 620 C310 680 690 560 850 620 C1010 680 1010 820 850 885 C690 950 310 820 150 885"/><path class="trail-edge" d="M165 100 H835 C930 100 930 300 835 300 H165 C65 300 65 500 165 500 H835"/><path class="trail-center" d="M165 100 H835 C930 100 930 300 835 300 H165 C65 300 65 500 165 500 H835"/>';
   route.append(trail);
   const nodes = sections.map((section, i) => {
     const heading = $('h2', section);
@@ -208,7 +224,7 @@
   $('#print-guide').addEventListener('click',()=>{stopListening();window.print();});
   window.addEventListener('beforeprint',()=>{$('#printed-notes').textContent=notes.value?`My notes\n\n${notes.value}`:'';nodes.forEach(n=>n.body.hidden=false);});
   window.addEventListener('afterprint',()=>{sections.forEach((section,i)=>section.hidden=i!==current);});
-  if(speechAvailable){
+  if(speechAvailable && $('#listen')){
     $('#listen').hidden=false;
     $('#listen').addEventListener('click',()=>{
       if(speaking){stopListening();return;} speaking=true;$('#listen').textContent='Stop listening';$('#listen').setAttribute('aria-pressed','true');
