@@ -45,3 +45,21 @@
 @media(max-width:480px){.journey-landscape{min-height:250px;padding:.7rem .4rem}.journey-route{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:.55rem}.journey-stop:nth-child(n){grid-area:auto}.journey-stop:nth-child(odd){transform:translateY(0)}.journey-route:before{left:5%;right:5%;top:8%;bottom:8%;border:0;border-left:5px dotted rgba(238,211,139,.9);border-radius:0;transform:none}.journey-stop{min-height:3.55rem}.map-mountain{font-size:2.3rem}.map-sun{width:25px;height:25px}}
 @media(prefers-reduced-motion:reduce){.journey-stop{transition:none}}
 @media print{.journey-map{display:none!important}.section-content[hidden]{display:block!important}}
+
+/* Continuous illustrated trail running through the checkpoints */
+.journey-landscape{background-color:#F5E9C9;background-image:linear-gradient(135deg,rgba(255,255,255,.5),transparent 40%),repeating-linear-gradient(25deg,rgba(255,255,255,.08) 0 1px,transparent 1px 26px),linear-gradient(145deg,#F8F0D9,#EAD9AE 55%,#DCC995)}
+.journey-route{grid-template-rows:repeat(3,minmax(118px,auto));gap:.4rem .8rem;align-items:center}
+.journey-trail{position:absolute;z-index:0;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.trail-shadow{fill:none;stroke:rgba(92,65,20,.32);stroke-width:34;stroke-linecap:round;stroke-linejoin:round;transform:translateY(5px)}
+.trail-edge{fill:none;stroke:#B99A50;stroke-width:30;stroke-linecap:round;stroke-linejoin:round}
+.trail-center{fill:none;stroke:#F8E9B8;stroke-width:23;stroke-linecap:round;stroke-linejoin:round}
+.trail-center{stroke-dasharray:2 0}
+.journey-stop{z-index:2;justify-self:center;width:min(100%,220px);min-height:4.5rem;flex-direction:column;justify-content:center;text-align:center;gap:.3rem;border-radius:12px;padding:.5rem .65rem;background:linear-gradient(160deg,#FFFDF6,#F5E9C8);box-shadow:0 5px 0 #BDA45D,0 8px 14px rgba(92,65,20,.22)}
+.stop-marker{width:3.2rem;height:3.2rem;flex-basis:3.2rem;border:3px solid #8D650D;background:linear-gradient(145deg,#FFFDF6,#E7D9B4);color:#805B0B;box-shadow:0 4px 0 #9B741B,0 6px 8px rgba(63,44,9,.25);font-size:1rem}
+.journey-stop.is-current .stop-marker{background:linear-gradient(145deg,#D4B55A,#805608);color:white;border-color:#F0D77F}
+.journey-stop.is-current{background:#FFF9E9;border-color:#9A720E;box-shadow:0 0 0 3px rgba(214,180,80,.3),0 5px 0 #96700F,0 9px 16px rgba(92,65,20,.25)}
+.stop-copy strong{font-size:.82rem;line-height:1.2}.stop-copy small{font-size:.72rem}
+.map-mountain,.map-tree{color:#8D7440;text-shadow:0 3px 2px rgba(83,61,18,.2)}
+.map-compass{color:#805B0B}
+@media(max-width:760px){.journey-route{grid-template-rows:repeat(3,minmax(120px,auto))}.journey-stop{width:100%;min-height:4rem}}
+@media(max-width:480px){.journey-route{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:.6rem}.journey-trail{display:none}.journey-stop{width:100%;min-height:4rem;flex-direction:row;text-align:left}.stop-marker{width:2.3rem;height:2.3rem;flex-basis:2.3rem}}
