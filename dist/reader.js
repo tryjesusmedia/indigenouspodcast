@@ -102,7 +102,7 @@
   const map = document.createElement('nav');
   map.className = 'journey-map';
   map.setAttribute('aria-label', 'Your journey through this guide');
-  map.innerHTML = '<div class="journey-heading"><div><p class="journey-kicker">YOUR READING JOURNEY</p><h2>Explore the path</h2><p class="journey-hint">Choose a stop to open its reading. Move at your own pace.</p></div><span class="journey-count" id="journey-count">0 of 9 explored</span></div><div class="journey-route" id="journey-route"></div>';
+  map.innerHTML = '<div class="journey-heading"><div><p class="journey-kicker">YOUR READING JOURNEY</p><h2>Explore the path</h2><p class="journey-hint">Follow the trail from one stop to the next. Choose any stop to explore.</p></div><span class="journey-count" id="journey-count">Stop 1 of 9</span></div><div class="journey-landscape"><div class="journey-route" id="journey-route"></div><span class="map-decoration map-mountain" aria-hidden="true">▲</span><span class="map-decoration map-sun" aria-hidden="true"></span><span class="map-decoration map-tree tree-one" aria-hidden="true">♠</span><span class="map-decoration map-tree tree-two" aria-hidden="true">♠</span><span class="map-decoration map-tree tree-three" aria-hidden="true">♠</span><span class="map-compass" aria-hidden="true">N<br>✦</span></div>';
   $('.reading-paper').before(map);
   const route = $('#journey-route', map);
   const nodes = sections.map((section, i) => {
@@ -110,23 +110,16 @@
     const label = heading.textContent.trim();
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'journey-stop'; button.dataset.index = String(i);
-    button.innerHTML = `<span class="stop-marker"><span>${String(i + 1).padStart(2, '0')}</span></span><span class="stop-copy"><strong></strong><small>Open this stop</small></span><span class="stop-chevron" aria-hidden="true">⌄</span>`;
+    button.innerHTML = '<span class="stop-marker"><span>' + String(i + 1).padStart(2, '0') + '</span></span><span class="stop-copy"><strong></strong><small></small></span>';
     $('strong', button).textContent = label;
+    $('small', button).textContent = 'Trail stop ' + (i + 1);
     route.append(button);
     const body = document.createElement('div');
     body.className = 'section-content';
-    body.id = `section-content-${i + 1}`;
+    body.id = 'section-content-' + (i + 1);
     while (heading.nextSibling) body.append(heading.nextSibling);
     section.append(body);
-    const toggle = document.createElement('button');
-    toggle.type = 'button'; toggle.className = 'section-toggle'; toggle.setAttribute('aria-controls', body.id);
-    toggle.innerHTML = '<span class="section-toggle-label">Open section</span><span aria-hidden="true">＋</span>';
-    heading.append(toggle);
     button.addEventListener('click', () => showSection(i, {focus:true}));
-    toggle.addEventListener('click', () => {
-      if (current === i && !body.hidden) { body.hidden = true; updateMap(); }
-      else showSection(i, {focus:false});
-    });
     return {button,body,heading};
   });
   function saveProgress() {
@@ -142,19 +135,15 @@
     if ($('#listen')) { $('#listen').textContent = 'Listen'; $('#listen').setAttribute('aria-pressed', 'false'); }
   }
   function updateMap() {
-    nodes.forEach(({button,body},i) => {
-      const open = !body.hidden;
-      button.classList.toggle('is-current', i === current && open);
-      button.classList.toggle('is-explored', i < current || (i === current && open));
-      button.setAttribute('aria-current', i === current && open ? 'step' : 'false');
-      $('.stop-copy small',button).textContent = open ? 'You are here' : i < current ? 'Return to this stop' : 'Open this stop';
-      $('.stop-chevron',button).textContent = open ? '⌃' : '⌄';
-      $('.section-toggle-label',nodes[i].heading)?.replaceChildren(document.createTextNode(open ? 'Collapse section' : 'Expand section'));
-      const icon = $('.section-toggle span[aria-hidden="true"]',nodes[i].heading);
-      if(icon) icon.textContent = open ? '−' : '＋';
+    nodes.forEach(({button},i) => {
+      const active = i === current;
+      button.classList.toggle('is-current', active);
+      button.classList.toggle('is-passed', i < current);
+      if (active) button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+      $('small',button).textContent = active ? 'You are here' : i < current ? 'Visited stop' : 'Continue along trail';
     });
-    const explored = nodes.filter(n => !n.body.hidden).length;
-    $('#journey-count').textContent = `${explored} of ${sections.length} open`;
+    $('#journey-count').textContent = 'Stop ' + (current + 1) + ' of ' + sections.length;
   }
   function showSection(index, {focus = false, updateHash = true} = {}) {
     if (!Number.isInteger(index) || index < 0 || index >= sections.length) return;
@@ -214,7 +203,7 @@
   window.addEventListener('pagehide',()=>{stopListening();saveProgress();if(notes.value)saveNotes();});
   $('#print-guide').addEventListener('click',()=>{stopListening();window.print();});
   window.addEventListener('beforeprint',()=>{$('#printed-notes').textContent=notes.value?`My notes\n\n${notes.value}`:'';nodes.forEach(n=>n.body.hidden=false);});
-  window.addEventListener('afterprint',()=>{nodes.forEach((n,i)=>n.body.hidden=i!==current);updateMap();});
+  window.addEventListener('afterprint',()=>{sections.forEach((section,i)=>section.hidden=i!==current);});
   if(speechAvailable){
     $('#listen').hidden=false;
     $('#listen').addEventListener('click',()=>{
