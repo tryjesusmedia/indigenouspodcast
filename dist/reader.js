@@ -116,7 +116,7 @@
     if (focus) { nodes[current].heading.focus({preventScroll:true}); nodes[current].heading.scrollIntoView({block:'start',behavior:'smooth'}); }
   }
   function hashSection() {
-    const match = /^#section-(\\d+)$/.exec(location.hash);
+    const match = /^#section-(\d+)$/.exec(location.hash);
     const i = match ? Number(match[1]) - 1 : -1;
     return i >= 0 && i < sections.length ? i : null;
   }
@@ -158,7 +158,7 @@
   all('.bible-link').forEach(link=>link.addEventListener('click',()=>{saveProgress();if(notes.value)saveNotes();}));
   window.addEventListener('pagehide',()=>{stopListening();saveProgress();if(notes.value)saveNotes();});
   $('#print-guide').addEventListener('click',()=>{stopListening();window.print();});
-  window.addEventListener('beforeprint',()=>{$('#printed-notes').textContent=notes.value?`My notes\\n\\n${notes.value}`:'';nodes.forEach(n=>n.body.hidden=false);});
+  window.addEventListener('beforeprint',()=>{$('#printed-notes').textContent=notes.value?`My notes\n\n${notes.value}`:'';nodes.forEach(n=>n.body.hidden=false);});
   window.addEventListener('afterprint',()=>{nodes.forEach((n,i)=>n.body.hidden=i!==current);updateMap();});
   if(speechAvailable){
     $('#listen').hidden=false;
@@ -166,7 +166,7 @@
       if(speaking){stopListening();return;} speaking=true;$('#listen').textContent='Stop listening';$('#listen').setAttribute('aria-pressed','true');
       const token=++speechToken,copy=sections[current].cloneNode(true);
       all('details,.external,button',copy).forEach(el=>el.remove());
-      const chunks=(copy.textContent||'').replace(/\\s+/g,' ').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];let i=0;
+      const chunks=(copy.textContent||'').replace(/\s+/g,' ').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];let i=0;
       function next(){if(token!==speechToken)return;if(i>=chunks.length){stopListening();return;}
         const utterance=new SpeechSynthesisUtterance(chunks[i++]);utterance.lang='en-US';utterance.rate=.9;utterance.onend=next;
         utterance.onerror=event=>{if(token!==speechToken||event.error==='canceled'||event.error==='interrupted')return;stopListening();$('#audio-status').textContent='Read aloud is unavailable right now. You can continue reading below.';};
