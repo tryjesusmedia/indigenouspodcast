@@ -148,7 +148,7 @@
   function showSection(index, {focus = false, updateHash = true} = {}) {
     if (!Number.isInteger(index) || index < 0 || index >= sections.length) return;
     stopListening(); current = index;
-    nodes.forEach(({body},i) => { body.hidden = i !== current; });
+    sections.forEach((section,i) => { section.hidden = i !== current; nodes[i].body.hidden = false; });
     $('#section-label').textContent = `Section ${current + 1} of ${sections.length}`;
     $('#reading-progress').value = current + 1;
     $('#previous-section').disabled = current === 0;
