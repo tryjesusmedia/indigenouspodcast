@@ -7,7 +7,7 @@ service cloud.firestore {
       }
       allow read: if owner();
       allow create, update: if owner()
-        && item.matches('indigenous:(guide(0[1-9]|[12][0-9]|30):(progress|journey)|last-guide|highlights:v1|theme)')
+        && item.matches('indigenous:(guide(0[1-9]|[12][0-9]|30):(progress|journey)|journey|last-guide|highlights:v1|theme)')
         && request.resource.data.keys().hasOnly(['value'])
         && request.resource.data.value is string;
     }

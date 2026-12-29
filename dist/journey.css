@@ -1,0 +1,84 @@
+body header .header-inner #modes>a.journey-link{display:flex;align-items:center;justify-content:center;min-height:46px;font:700 1.08rem/1.35 'Source Sans 3',sans-serif;color:var(--navy);background:var(--sand);padding:.75rem .5rem;border-radius:.65rem;margin-bottom:.5rem;text-align:center;text-decoration:none}
+#journey-toast{position:fixed;z-index:140;top:max(1rem,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;max-height:42dvh;overflow:auto;background:#173f3c;color:#fff5cf;border:2px solid #e4c77b;border-radius:1rem;text-align:center;padding:.85rem 1.25rem;font:700 1.1rem/1.4 'Source Sans 3',sans-serif;box-shadow:0 .7rem 2rem #18243230;animation:award .6s ease-out}
+@keyframes award{from{opacity:0;transform:translate(-50%,-30px) scale(.75)}70%{transform:translate(-50%,0) scale(1.07)}}
+[data-dashboard]{max-width:56rem}
+[data-dashboard] h1{font-size:clamp(2.15rem,6vw,3.6rem);margin:.35rem 0 1.4rem}
+#journey-content{font-size:1.125rem;color:var(--navy);line-height:1.5;overflow-wrap:anywhere}
+#journey-content :is(h2,h3,p){margin:0 0 .75rem}
+#journey-content h2{font-size:clamp(1.45rem,4vw,2rem)}
+#journey-content h3{font-size:1.2rem}
+#journey-content small{font-size:.93rem;display:block;font-weight:650}
+#journey-content a{color:inherit;font-weight:bold;text-underline-offset:.22em}
+.profile,.jcard{background:var(--paper);border:1px solid var(--line);border-radius:1.35rem;overflow:hidden;margin-bottom:1.15rem}
+.profile{box-shadow:0 .7rem 2rem #14213d10}
+.profile[data-bg=Forest]{background:linear-gradient(125deg,#153b35,#416856);color:white}
+.profile[data-bg=Lake]{background:linear-gradient(115deg,#163652,#206681);color:white}
+.profile[data-bg=Dusk]{background:linear-gradient(115deg,#382651,#893c36);color:white}
+.profile-top,.journey-tabs,.figures{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem;padding:1rem 1.45rem}
+#journey-content .profile-top h2{color:inherit;margin:0}
+#journey-content .profile-top a{border-radius:2rem;background:#f9df9c;color:#172d3d;text-decoration:none;padding:.7rem 1.15rem}
+#journey-content svg{display:block;width:100%;height:auto}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);font-size:1rem;text-align:center}
+.figures b{display:block;font-size:1.35rem}
+.guide-note{font-size:1rem}
+.journey-tabs{justify-content:start;gap:.5rem 1.5rem;padding:0;margin:.6rem 0 1.1rem}
+.journey-tabs a{padding:.6rem 0}
+.jcard{padding:clamp(1rem,4%,2rem);scroll-margin-top:1rem}
+.jcard>small{letter-spacing:.06em;color:var(--sage);margin-bottom:.5rem}
+.jcard hr{border:0;border-top:1px solid var(--line);margin:1.4rem 0}
+.two,.prints,.trophies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:1.25rem 0}
+.two>*{min-width:0}
+.jcard :is(input,button,textarea,select),.jcard summary{font:inherit;font-weight:600;max-width:100%;min-height:46px;color:inherit;cursor:pointer}
+.jcard :is(input,button,textarea,select){width:100%;display:block;padding:.55rem .8rem;border-radius:.7rem;background:var(--paper);border:1px solid var(--line);margin:.35rem 0 .55rem}
+.jcard :is(input,textarea){cursor:text;font-weight:400}
+.jcard button{background:var(--navy);color:var(--paper)}
+.jcard [data-choice]{background:var(--sand);color:var(--navy);text-align:left}
+.jcard button.correct,.jcard button:hover:enabled{background:#275d50;color:white}
+.jcard button.correct:before{content:'✓ '}
+.jcard button:disabled{cursor:default}
+.jcard summary{padding-block:.6rem}
+.jcard details{border-top:1px solid var(--line);padding:.6rem 0}
+.jcard textarea{min-height:7rem;resize:vertical}
+.calendar,.trophies{list-style:none;padding:0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.calendar li{padding:.45rem 0;background:var(--sand);border-radius:.45rem;font-variant-numeric:tabular-nums}
+.calendar li.active{background:#285d4c;color:white;font-weight:bold}
+.trophies,.prints{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.75rem}
+.trophies li,.prints>div{background:var(--sand);border-radius:.9rem;text-align:center;display:flex;flex-direction:column;overflow:hidden;padding:.8rem;gap:.35rem}
+.trophies span{font-size:2rem;filter:grayscale(1)}
+.trophies .earned{box-shadow:inset 0 0 0 2px var(--gold)}
+.trophies .earned span{filter:none}
+.trophies b{margin-top:auto;font-size:.95rem}
+.prints>div{padding:0 0 .75rem}
+.prints .locked svg{filter:grayscale(1);opacity:.45}
+#prize-list article{border-top:1px solid var(--line);padding:1rem 0}
+#prize-list article:first-child{margin-top:1rem}
+#prize-list small{color:var(--sage)}
+#prize-list summary{font-weight:bold}
+#prize-list button{width:auto}
+#your-valley{scroll-margin-top:5rem}
+.flock{animation:birds 17s ease-in-out infinite alternate}
+.companion{animation:breathe 2.5s ease-in-out infinite alternate;transform-origin:bottom}
+.flow{animation:water 3s linear infinite}
+.aurora{animation:glow 5s ease infinite alternate}
+@keyframes water{to{stroke-dashoffset:-58}}
+@keyframes birds{to{transform:translate(155px,-25px)}}
+@keyframes breathe{to{transform:translateY(-4px) scaleY(1.03)}}
+@keyframes glow{to{opacity:.42;transform:translateY(26px)}}
+html[data-sky="Sunrise"]{--sky-tone:sepia(.32) brightness(1.08)}
+html[data-sky="Sunset"]{--sky-tone:sepia(.45) hue-rotate(-35deg) saturate(1.45)}
+html[data-sky="Northern lights"]{--sky-tone:hue-rotate(62deg) brightness(.7) saturate(1.5)}
+html[data-season=Autumn]{--land-tone:sepia(.55) hue-rotate(-35deg) saturate(1.7)}
+html[data-season=Winter]{--land-tone:grayscale(.6) brightness(1.22)}
+html[data-season=Spring]{--land-tone:saturate(1.4) brightness(1.1)}
+.atlas .backcountry svg:first-child{filter:var(--sky-tone,none)}
+.atlas .backcountry svg+svg{filter:var(--land-tone,none)}
+body[data-guide=guide01] .journey-landscape{position:relative;isolation:isolate;background:none}
+body[data-guide=guide01] .journey-landscape:before{content:'';position:absolute;inset:0;z-index:-1;background:#92ac79 url(/valley.svg) center/100% 100% no-repeat;filter:var(--sky-tone,brightness(1)) var(--land-tone,brightness(1))}
+html[data-sky="Northern lights"] .journey-landscape:after{content:'';position:absolute;top:0;left:0;width:100%;height:140px;background:linear-gradient(157deg,transparent 27%,#75ffdd99 42%,#ad90ff66 47%,transparent 54%);pointer-events:none;animation:glow 6s ease infinite alternate;z-index:-1}
+@media(max-width:38rem){.two{grid-template-columns:1fr}.figures{grid-template-columns:repeat(2,1fr)}.trophies,.prints{grid-template-columns:repeat(2,minmax(0,1fr));font-size:1rem}.calendar{font-size:.85rem}.journey-tabs{gap:.15rem .8rem}.jcard{padding:1rem}.profile-top{padding:1rem}.trophies li{padding:.6rem}}
+@media(prefers-reduced-motion:reduce){.flock,.companion,.flow,.aurora,#journey-toast,.journey-landscape:after{animation:none!important}}
+.jcard button.retry{outline:2px solid var(--clay)}
+.star-shower{position:fixed;inset:0;overflow:hidden;z-index:130;pointer-events:none}
+.star-shower i{position:absolute;top:-3rem;color:#ebbc4d;animation:drift 2.4s ease-in forwards;text-shadow:0 0 .5rem #fff3bd}
+@keyframes drift{to{opacity:0;transform:translate(-5vw,102vh) rotate(370deg)}}
