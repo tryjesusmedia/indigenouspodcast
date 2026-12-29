@@ -1,0 +1,36 @@
+.atlas .journey-landscape{position:relative;isolation:isolate;background:none}
+.backcountry{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.backcountry svg:first-child{display:block;width:100%;height:200px}
+.backcountry svg+svg{position:absolute;width:100%;left:0;top:180px}
+.atlas .journey-route{grid-template-columns:repeat(6,minmax(0,1fr));padding:164px 4% 45px;row-gap:36px}
+.atlas .journey-route .journey-stop[data-index]{grid-row:var(--row);grid-column:var(--col);margin-top:var(--drop);left:var(--offset);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.atlas .journey-stop .stop-copy{width:fit-content;max-width:min(100%,235px);font-size:clamp(.87rem,1.6vw,1rem);line-height:1.36}
+.atlas .is-current .stop-marker{background:var(--accent-map);color:white}
+.atlas .is-current .stop-copy,.atlas .journey-count{background:var(--deep);color:white}
+.atlas .journey-heading h2{color:var(--accent-map)}
+.night .atlas .journey-heading h2{color:var(--navy)}
+.night .backcountry{filter:brightness(.66) saturate(.9)}
+.atlas .journey-kicker{line-height:1.6}
+.atlas .stop-copy strong{overflow-wrap:anywhere}
+.atlas .journey-stop:focus-visible{outline:3px solid var(--paper);border-radius:16px}
+.guide-section .passages{font-size:1.2rem}
+.guide-section .check-day{background:var(--tint);padding:.65rem .85rem;margin:.8rem 0}
+.guide-section .reflection-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1.4rem}
+.guide-section .reflection-tools button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.guide-section .verse-body{max-height:none}
+.guide-section .verse-body p{overflow-wrap:anywhere}
+@media(max-width:680px){
+.atlas .journey-route{gap:10px;padding:140px 3% 35px}
+.atlas .journey-route .journey-stop[data-index]{direction:ltr;align-self:flex-start;width:78%;margin:var(--space) 0 0 var(--edge);left:auto;gap:7px;grid-template-columns:44px minmax(0,1fr)}
+.atlas .journey-route .journey-stop[data-index].east{direction:rtl;align-self:flex-end;margin:var(--space) var(--edge) 0 0}
+.atlas .stop-marker{width:44px;height:44px}
+.atlas .journey-stop .stop-copy{font-size:.9rem;padding:8px;justify-self:start}
+.atlas .journey-stop .stop-copy small{font-size:.8rem}
+}
+@media(max-width:355px){.atlas .journey-route .journey-stop[data-index]{width:86%}}
+@media print{.addition:not(.excerpt),.guide-section .reflection-tools{display:none!important}.guide-section .read-line[hidden]{display:block!important}}
+.guide-section .map-link:not(.term){display:block;color:var(--accent);padding:.35rem .15rem;margin:-.65rem 0 .5rem;background:transparent;border:0;text-decoration:underline;text-underline-offset:.22em}
+.guide-section .choices>.passage{margin-bottom:0}
+.guide-section .week-count{padding-top:1rem}
+.guide-section .passage .voice{position:sticky;top:4.5rem;z-index:2}
+@media(max-height:28rem),(max-width:35rem){.guide-section .passage .voice{position:static}}
