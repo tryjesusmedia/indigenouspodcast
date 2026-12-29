@@ -1,0 +1,14 @@
+header .header-inner nav .mode-menu{margin:0;align-self:center;z-index:120;justify-self:end}
+header .mode-menu>button{padding:.55rem .85rem;min-height:44px;gap:.4rem}
+header .header-inner nav{align-items:center}
+body header #modes{width:min(17rem,var(--ip-width));padding:.5rem;border:1px solid var(--line);color:var(--navy);text-align:left}
+header #sync-status{margin:.6rem .4rem .9rem;font:400 1rem/1.35 'Source Sans 3',Arial,sans-serif;color:var(--navy);overflow-wrap:anywhere}
+header #google-login{background:var(--navy);color:var(--paper);font-size:1rem}
+@media(max-width:56rem){
+ body header .header-inner nav:has(.mode-menu:not([hidden])){display:contents}
+ body header .header-inner nav:has(.mode-menu:not([hidden]))>a{display:none}
+ header .mode-menu{grid-column:3;grid-row:1}
+ body header .header-inner #modes>a{display:block;padding:.7rem .5rem;text-align:center;color:var(--navy);font-size:1rem;min-height:44px}
+}
+@media(min-width:56.001rem){body header .header-inner #modes>a{display:none}}
+@media(max-width:28rem){header .mode-menu>button span{display:none}header .mode-menu>button{font-size:1.3rem;padding:.4rem;width:44px}}

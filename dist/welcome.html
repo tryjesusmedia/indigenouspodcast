@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/welcome.css">
   <link rel="stylesheet" href="/videos.css">
-  <script src="/welcome.js" defer></script>
+  <script defer src="/lesson-account.js"></script>
+<script src="/welcome.js" defer></script>
 <!-- seo:start -->
 <title>Welcome — Your Bible Guides Are Ready | Indigenous Podcast</title>
 <meta name="description" content="Your free Bible guides are ready. Start your first guide, return to a lesson, or explore Indigenous Podcast conversations on YouTube.">
@@ -31,13 +32,14 @@
 <meta name="twitter:image:alt" content="Indigenous Podcast logo">
 <!-- seo:end -->
 <link rel="stylesheet" href="/study.css">
-<script src="/study.js?v=3" defer></script>
+<script src="/saved-welcome.js" defer></script>
 <link rel="manifest" href="/podcast.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/ip-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Indigenous Podcast">
 <link rel="stylesheet" href="/podcast-app.css">
 <script src="/podcast-app.js" defer></script>
+<link rel="stylesheet" href="/lesson-account.css">
 </head>
 <body class="welcome-page">
   <a class="skip-link" href="#main">Skip to your guides</a>
@@ -52,12 +54,12 @@
         <a href="#welcome-guides">Your Guides</a>
         <a href="/#about-us">About Us</a>
         <a href="/#questions">Questions</a>
-      </nav>
+      <div class="mode-menu" hidden><button type="button" aria-expanded="false" aria-controls="modes" aria-label="Menu">☰<span>Menu</span></button><div id="modes" hidden><button id="google-login" type="button">Log in with Google</button><p id="sync-status" role="status">Progress saves in this browser.</p><button type="button" role="switch" aria-label="Dark mode" aria-checked="false">Light <span></span> Dark</button></div></div></nav>
     </div>
   </header>
 
   <main id="main" class="welcome-main">
-    <div class="mode-menu" hidden><button type="button" aria-expanded="false" aria-controls="modes">☰ Menu</button><div id="modes" hidden><button type="button" role="switch" aria-label="Dark mode" aria-checked="false">Light <span></span> Dark</button></div></div><div class="welcome-intro">
+    <div class="welcome-intro">
       <p class="eyebrow">Welcome to Indigenous Podcast</p>
       <h1>Your guides are ready.</h1>
       <p>We’re glad you’re here. Take your time, bring your questions, and get to know the Creator through the Bible.</p>
