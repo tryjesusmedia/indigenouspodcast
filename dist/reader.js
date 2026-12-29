@@ -4,35 +4,6 @@
   const all = (s, root = document) => [...root.querySelectorAll(s)];
   const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
-  const prefsKey = 'indigenous:reader:size';
-  const sizes = [1.5, 1.75, 2, 2.5, 3];
-  let size = sizes.includes(read(prefsKey)) ? read(prefsKey) : sizes[0];
-  function setSize(value) {
-    size = value;
-    document.documentElement.style.setProperty('--reading-size', `${size}rem`);
-    if ($('#smaller-text')) $('#smaller-text').disabled = size === sizes[0];
-    if ($('#larger-text')) $('#larger-text').disabled = size === sizes.at(-1);
-    if ($('#text-size-status')) $('#text-size-status').textContent = `Text size ${Math.round(size / sizes[0] * 100)}%`;
-  }
-  setSize(size);
-  $('#smaller-text')?.addEventListener('click', () => { setSize(sizes[Math.max(0, sizes.indexOf(size) - 1)]); write(prefsKey, size); });
-  $('#larger-text')?.addEventListener('click', () => { setSize(sizes[Math.min(sizes.length - 1, sizes.indexOf(size) + 1)]); write(prefsKey, size); });
-  const menuButton = $('#reader-menu-button'), menuPanel = $('#reader-menu');
-  menuButton?.addEventListener('click', () => {
-    const opening = menuPanel.hidden;
-    menuPanel.hidden = !opening;
-    menuButton.setAttribute('aria-expanded', String(opening));
-  });
-  document.addEventListener('click', event => {
-    if (menuPanel && !menuPanel.hidden && !event.target.closest('.reader-menu-wrap')) {
-      menuPanel.hidden = true; menuButton?.setAttribute('aria-expanded','false');
-    }
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menuPanel && !menuPanel.hidden) {
-      menuPanel.hidden = true; menuButton?.setAttribute('aria-expanded','false'); menuButton?.focus();
-    }
-  });
   const guide = document.body.dataset.guide;
   if (!guide) {
     all('[data-guide-link]').forEach(a => {
@@ -56,7 +27,6 @@
   if (!sections.length) return;
   if (guide !== 'guide01') {
     const progressKey = `indigenous:${guide}:progress`;
-    const notesKey = `indigenous:${guide}:notes`;
     const saved = read(progressKey);
     let current = 0, completed = saved?.completed === true, speechToken = 0, speaking = false;
     const speechAvailable = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -97,20 +67,13 @@
     if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function'){all('[data-dialog]').forEach(button=>{button.hidden=true;});$('#fallback-contents').hidden=false;}
     all('[data-section-link]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();const dialog=a.closest('dialog');if(dialog?.open){dialogTrigger=null;dialog.close();}showSection(Number(a.dataset.sectionLink),{focus:true});}));
     all('.close-explanation').forEach(button=>button.addEventListener('click',()=>{const details=button.closest('details');details.open=false;$('summary',details).focus();}));
-    const notes=$('#guide-notes'),storedNotes=read(notesKey);if(typeof storedNotes==='string')notes.value=storedNotes;
-    const notesStatus=$('#notes-status');
-    function saveNotes(){const ok=write(notesKey,notes.value);notesStatus.textContent=ok?'Notes saved on this device.':'Notes could not be saved. Copy them somewhere safe before leaving.';return ok;}
-    if(typeof storedNotes==='string'&&storedNotes)notesStatus.textContent='Notes restored from this device.';
-    notes.addEventListener('input',saveNotes);
-    all('.bible-link').forEach(link=>link.addEventListener('click',()=>{saveProgress();if(notes.value)saveNotes();}));
-    window.addEventListener('pagehide',()=>{stopListening();saveProgress();if(notes.value)saveNotes();});
-    $('#print-guide').addEventListener('click',()=>{stopListening();window.print();});
-    window.addEventListener('beforeprint',()=>{$('#printed-notes').textContent=notes.value?`My notes\n\n${notes.value}`:'';});
+    all('.bible-link').forEach(link=>link.addEventListener('click',()=>{saveProgress();}));
+    window.addEventListener('pagehide',()=>{stopListening();saveProgress();});
+    $('#print-guide')?.addEventListener('click',()=>{stopListening();window.print();});
     if(speechAvailable){$('#listen').hidden=false;$('#listen').addEventListener('click',()=>{if(speaking){stopListening();return;}speaking=true;$('#listen').textContent='Stop listening';$('#listen').setAttribute('aria-pressed','true');const token=++speechToken,copy=sections[current].cloneNode(true);all('details,.external,button',copy).forEach(el=>el.remove());const chunks=(copy.textContent||'').replace(/\s+/g,' ').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];let i=0;function next(){if(token!==speechToken)return;if(i>=chunks.length){stopListening();return;}const utterance=new SpeechSynthesisUtterance(chunks[i++]);utterance.lang='en-US';utterance.rate=.9;utterance.onend=next;utterance.onerror=event=>{if(token!==speechToken||event.error==='canceled'||event.error==='interrupted')return;stopListening();$('#audio-status').textContent='Read aloud is unavailable right now. You can continue reading below.';};speechSynthesis.speak(utterance);}$('#audio-status').textContent='Read aloud uses your device’s voice.';next();});}
     return;
   }
   const progressKey = `indigenous:${guide}:progress`;
-  const notesKey = `indigenous:${guide}:notes`;
   const saved = read(progressKey);
   let current = 0, completed = saved?.completed === true, speechToken = 0, speaking = false;
   const speechAvailable = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -118,13 +81,10 @@
   const map = document.createElement('nav');
   map.className = 'journey-map';
   map.setAttribute('aria-label', 'Your journey through this guide');
-  map.innerHTML = '<div class="journey-heading"><div><p class="journey-kicker">YOUR READING JOURNEY</p><h2>Explore the path</h2><p class="journey-hint">Follow the trail from one stop to the next. Choose any stop to explore.</p></div><span class="journey-count" id="journey-count">Stop 1 of 9</span></div><div class="journey-landscape"><div class="journey-route" id="journey-route"></div><span class="map-decoration map-mountain" aria-hidden="true">▲</span><span class="map-decoration map-sun" aria-hidden="true"></span><span class="map-decoration map-tree tree-one" aria-hidden="true">♠</span><span class="map-decoration map-tree tree-two" aria-hidden="true">♠</span><span class="map-decoration map-tree tree-three" aria-hidden="true">♠</span><span class="map-compass" aria-hidden="true">N<br>✦</span></div>';
+  map.innerHTML = '<div class="journey-heading"><div><p class="journey-kicker">YOUR READING JOURNEY</p><h2>Explore the path</h2><p class="journey-hint">Follow the trail from one stop to the next. Choose any stop to explore.</p></div><span class="journey-count" id="journey-count">Stop 1 of 9</span></div><div class="journey-landscape"><div class="journey-route" id="journey-route"></div></div>';
   $('.reading-paper').before(map);
   const route = $('#journey-route', map);
-  const trail = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  trail.setAttribute('class','journey-trail'); trail.setAttribute('viewBox','0 0 1000 1000'); trail.setAttribute('preserveAspectRatio','none'); trail.setAttribute('aria-hidden','true');
-  trail.innerHTML = '<path class="trail-shadow" d="M150 110 C310 35 690 35 850 110 C1010 190 1010 300 850 365 C690 430 310 300 150 365 C-10 430 -10 560 150 620 C310 680 690 560 850 620 C1010 680 1010 820 850 885 C690 950 310 820 150 885"/><path class="trail-edge" d="M165 100 H835 C930 100 930 300 835 300 H165 C65 300 65 500 165 500 H835"/><path class="trail-center" d="M165 100 H835 C930 100 930 300 835 300 H165 C65 300 65 500 165 500 H835"/>';
-  route.append(trail);
+  drawTrail(route);
   const nodes = sections.map((section, i) => {
     const heading = $('h2', section);
     const label = heading.textContent.trim();
@@ -161,7 +121,7 @@
       button.classList.toggle('is-passed', i < current);
       if (active) button.setAttribute('aria-current','step');
       else button.removeAttribute('aria-current');
-      $('small',button).textContent = active ? 'You are here' : i < current ? 'Visited stop' : 'Continue along trail';
+      $('small',button).textContent = active ? 'You are here' : i < current ? 'Earlier stop' : '';
     });
     $('#journey-count').textContent = 'Stop ' + (current + 1) + ' of ' + sections.length;
   }
@@ -213,16 +173,9 @@
     showSection(Number(a.dataset.sectionLink),{focus:true});
   }));
   all('.close-explanation').forEach(button => button.addEventListener('click',() => {const details=button.closest('details');details.open=false;$('summary',details).focus();}));
-  const notes = $('#guide-notes'), storedNotes = read(notesKey);
-  if(typeof storedNotes === 'string') notes.value = storedNotes;
-  const notesStatus = $('#notes-status');
-  function saveNotes(){const ok=write(notesKey,notes.value);notesStatus.textContent=ok?'Notes saved on this device.':'Notes could not be saved. Copy them somewhere safe before leaving.';return ok;}
-  if(typeof storedNotes==='string'&&storedNotes) notesStatus.textContent='Notes restored from this device.';
-  notes.addEventListener('input',saveNotes);
-  all('.bible-link').forEach(link=>link.addEventListener('click',()=>{saveProgress();if(notes.value)saveNotes();}));
-  window.addEventListener('pagehide',()=>{stopListening();saveProgress();if(notes.value)saveNotes();});
-  $('#print-guide').addEventListener('click',()=>{stopListening();window.print();});
-  window.addEventListener('beforeprint',()=>{$('#printed-notes').textContent=notes.value?`My notes\n\n${notes.value}`:'';nodes.forEach(n=>n.body.hidden=false);});
+  all('.bible-link').forEach(link=>link.addEventListener('click',()=>{saveProgress();}));
+  window.addEventListener('pagehide',()=>{stopListening();saveProgress();});
+  $('#print-guide')?.addEventListener('click',()=>{stopListening();window.print();});
   window.addEventListener('afterprint',()=>{sections.forEach((section,i)=>section.hidden=i!==current);});
   if(speechAvailable && $('#listen')){
     $('#listen').hidden=false;
@@ -240,3 +193,30 @@
     });
   }
 })();
+function drawTrail(route) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('aria-hidden','true');
+  route.append(svg);
+  function trace(){
+    const bounds = route.getBoundingClientRect();
+    const points = [...route.querySelectorAll('.stop-marker')].map(el=>{
+      const r=el.getBoundingClientRect();
+      return [r.left-bounds.left+r.width/2,r.top-bounds.top+r.height/2];
+    });
+    let d='';
+    points.forEach(([x,y],i)=>{
+      if(!i){d='M'+x+' '+y;return;}
+      const [u,v]=points[i-1], mid=(v+y)/2;
+      if(Math.abs(y-v)<5){
+        const lift=i%2?-52:48;
+        d+=' C'+[u+(x-u)*.4,v+lift,u+(x-u)*.7,y+lift,x,y];
+      }else if(Math.abs(x-u)<5){
+        const bend=(x>bounds.width/2?1:-1)*bounds.width*.16;
+        d+=' C'+[u+bend,v+28,x+bend,y-28,x,y];
+      }else d+=' C'+[u,mid+15,x,mid-15,x,y];
+    });
+    svg.innerHTML=[['#77593388',19],['#ffdf9d',15],['#fff8dd',4]].map(([color,w])=>'<path fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+(w===4?'6 9':'none')+'" d="'+d+'"/>').join('');
+  }
+  new ResizeObserver(trace).observe(route);
+  requestAnimationFrame(trace);
+}
