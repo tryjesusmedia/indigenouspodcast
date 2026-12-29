@@ -40,6 +40,8 @@
 <link rel="stylesheet" href="/podcast-app.css">
 <script src="/podcast-app.js" defer></script>
 <link rel="stylesheet" href="/lesson-account.css">
+<link rel="stylesheet" href="/overall.css">
+<script defer src="/overall.js"></script>
 </head>
 <body class="welcome-page">
   <a class="skip-link" href="#main">Skip to your guides</a>
@@ -65,6 +67,11 @@
       <p>We’re glad you’re here. Take your time, bring your questions, and get to know the Creator through the Bible.</p>
     </div>
 
+    <section id="overall" hidden aria-labelledby="overall-title">
+      <div><h2 id="overall-title">Your progress</h2><strong id="overall-percent"></strong></div>
+      <progress aria-labelledby="overall-title" aria-describedby="overall-detail"></progress>
+      <p id="overall-detail"></p>
+    </section>
     <section id="welcome-guides" aria-labelledby="welcome-first-heading">
       <div class="welcome-start">
         <div>

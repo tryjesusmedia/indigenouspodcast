@@ -83,7 +83,7 @@ window.lessonStore.ready.then(()=>{
     stopListening(); current = index;
     sections.forEach((section,i) => { section.hidden = i !== current; nodes[i].body.hidden = false; });
     $('#section-label').textContent = `Section ${current + 1} of ${sections.length}`;
-    $('#reading-progress').value = current + 1;
+
     $('#previous-section').disabled = current === 0;
     $('#continue-section').textContent = current === sections.length - 1 ? 'Finish guide' : 'Continue to next stop';
     $('#completion').hidden = !(completed && current === sections.length - 1);

@@ -1,0 +1,11 @@
+#overall{margin:0 0 1.7rem;color:var(--navy)}
+#overall div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem .8rem}
+#overall h2,#overall strong{font-size:1.35rem;margin:0;line-height:1.4;font-weight:750}
+#overall strong{font-variant-numeric:tabular-nums}
+#overall progress{display:block;appearance:none;width:100%;height:.9rem;margin:.6rem 0 .45rem;background:var(--line);border:none;border-radius:1rem;overflow:hidden}
+#overall progress::-webkit-progress-bar{background:var(--line)}
+#overall progress::-webkit-progress-value{background:#286655;border-radius:1rem}
+#overall progress::-moz-progress-bar{background:#286655;border-radius:1rem}
+.night #overall progress::-webkit-progress-value{background:var(--gold)}
+.night #overall progress::-moz-progress-bar{background:var(--gold)}
+#overall p{font-size:1rem;line-height:1.4;margin:0}

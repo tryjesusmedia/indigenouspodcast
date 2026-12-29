@@ -27,7 +27,7 @@ function score(){
   return rewards.reduce((sum,[key,,count,points])=>sum+points*state[key].slice(0,count).filter(Boolean).length,0);
 }
 const maximum=rewards.reduce((sum,[,,count,points])=>sum+count*points,0);
-const meter=add('details','xp-meter','<summary><strong>Lesson '+number+' XP</strong><progress aria-label="Lesson '+number+' XP" max="'+maximum+'"></progress><span></span></summary><div></div>');
+const meter=add('details','xp-meter','<summary><strong>Lesson '+number+' XP</strong><span></span></summary><div></div>');
 $('.journey-heading').after(meter);
 const notice=add('div','xp-notice');notice.role='status';notice.hidden=true;document.body.append(notice);
 let hideNotice;
@@ -43,7 +43,7 @@ function reward(key,index,value=true){
 }
 function paintXP(){
   const total=score();
-  $('progress',meter).value=total;
+
   $('summary span',meter).textContent=total+' / '+maximum+' XP';
   const list=$('div',meter);list.replaceChildren();
   for(const [key,label,count,points] of rewards){
