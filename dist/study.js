@@ -92,13 +92,14 @@
   function close(){palette.hidden=true;selection=null}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modes').hidden){open(false);opener.focus()}close()}});
   if(!guide)return;
-  function show(root,start,end,fromMark=false){
-    selection={section:sections.indexOf(root),start,end,fromMark};
+  document.addEventListener("pointerdown",e=>{if(!palette.contains(e.target)&&!e.target.closest("mark[data-clip]"))close()});
+  function show(root,start,end){
+    selection={section:sections.indexOf(root),start,end};
     palette.hidden=false;
   }
   document.addEventListener('selectionchange',()=>{
     const s=getSelection();
-    if(!s.rangeCount||s.isCollapsed){if(!selection?.fromMark&&!palette.contains(document.activeElement))close();return}
+    if(!s.rangeCount||s.isCollapsed)return;
     const r=s.getRangeAt(0),root=sections.find(el=>!el.hidden&&el.contains(r.commonAncestorContainer));
     if(!root)return close();
     const prefix=new Range();prefix.selectNodeContents(root);prefix.setEnd(r.startContainer,r.startOffset);
@@ -112,7 +113,7 @@
       e.preventDefault();
       const root=m.closest('.guide-section');
       const x=entries.find(x=>x.guide===guide&&x.section===sections.indexOf(root)&&x.start===Number(m.dataset.clip));
-      if(x)show(root,x.start,x.end,true);
+      if(x)show(root,x.start,x.end);
     }else if(!palette.contains(e.target)&&getSelection().isCollapsed)close();
   });
   function apply(color){
