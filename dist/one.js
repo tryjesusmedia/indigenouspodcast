@@ -11,6 +11,54 @@ let state={};
 try{state=JSON.parse(localStorage.getItem(storeKey))||{};}catch{}
 const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(state))}catch{$('#save-status').textContent='Changes are temporary in this browser.'}};
 state.done??=[];state.week??=[];state.position??={};
+// Keep prior stop and weekly activity credit. Derive XP from unique tasks.
+state.explored??=[];state.quiz??=[];
+const rewards=[
+  ['done','Stops completed',9,10],
+  ['explored','Questions explored',9,5],
+  ['quiz','Knowledge checks answered correctly',2,10],
+  ['week','Weekly activities',4,5]
+];
+function score(){
+  return rewards.reduce((sum,[key,,count,points])=>sum+points*state[key].slice(0,count).filter(Boolean).length,0);
+}
+const maximum=rewards.reduce((sum,[,,count,points])=>sum+count*points,0);
+const meter=add('details','xp-meter','<summary><strong>Lesson 1 XP</strong><progress aria-label="Lesson 1 XP" max="'+maximum+'"></progress><span></span></summary><div></div>');
+$('.journey-heading').after(meter);
+const notice=add('div','xp-notice');notice.role='status';notice.hidden=true;document.body.append(notice);
+let hideNotice;
+function reward(key,index,value=true){
+  if(!!state[key][index]===value)return;
+  const before=score();
+  state[key][index]=value;
+  save();paintXP();
+  const delta=score()-before;
+  notice.textContent=(delta>0?'+':'−')+Math.abs(delta)+' XP · '+score()+' / '+maximum+' XP';
+  notice.hidden=false;clearTimeout(hideNotice);
+  hideNotice=setTimeout(()=>notice.hidden=true,2200);
+}
+function paintXP(){
+  const total=score();
+  $('progress',meter).value=total;
+  $('summary span',meter).textContent=total+' / '+maximum+' XP';
+  const list=$('div',meter);list.replaceChildren();
+  for(const [key,label,count,points] of rewards){
+    const n=state[key].slice(0,count).filter(Boolean).length;
+    list.append(add('div','xp-row','<span>'+label+' · '+n+'/'+count+'</span><b>'+n*points+' / '+count*points+' XP</b>'));
+  }
+  list.append(add('p','xp-help','Each activity counts once. Continue also completes the current stop. Undo a stop or uncheck an activity to remove its XP.'));
+  all('.xp-total').forEach(el=>el.textContent=total+' / '+maximum+' XP');
+  all('[data-reward]').forEach(el=>{
+    const [key,index]=el.dataset.reward.split('-');
+    const points=rewards.find(row=>row[0]===key)[3];
+    const earned=!!state[key][index];
+    el.textContent=(earned?'✓ ':'+')+points+' XP';
+    el.classList.toggle('earned',earned);
+  });
+}
+function badge(el,key,i){
+  const tag=add('span','xp-badge');tag.dataset.reward=key+'-'+i;el.append(tag);
+}
 const scenes=['Sunrise over the lake','Starlight above the mountains','A new seedling','Light through the pines','A quiet lake','A trail through the woods','The evening sky','A mature tree','A new horizon'];
 function scene(i,growth=9){
   const id='pan'+i+'x'+growth,night=i===1||i===6;
@@ -97,8 +145,9 @@ const reflections=[
 ['Do You know me?','Where were You when I hurt?','How can I trust You?','I have my own question'],
 ['The Creator was already here','Every person has worth','Jesus shows us God’s heart','I’m still thinking']
 ];
-function choices(prompt,answers,correct,why){
+function choices(prompt,answers,correct,why,quizIndex){
   const box=add('div','choices','<span class="eyeline">'+(why?'Check your understanding':'Personal reflection')+'</span><strong>'+prompt+'</strong>');
+  if(why)badge($('.eyeline',box),'quiz',quizIndex);
   const feedback=add('div','answer');feedback.role='status';
   answers.forEach((label,i)=>{
     const b=add('button','option',label);b.setAttribute('aria-pressed','false');
@@ -106,6 +155,7 @@ function choices(prompt,answers,correct,why){
       const deselect=!why&&b.getAttribute('aria-pressed')==='true';
       all('button',box).forEach(el=>el.setAttribute('aria-pressed','false'));
       if(!deselect)b.setAttribute('aria-pressed','true');
+      if(why&&i===correct)reward('quiz',quizIndex);
       if(why)feedback.textContent=i===correct?'That’s right. '+why:'Take another look at '+why.split(' says')[0]+' and try again.';
     };
     box.append(b);
@@ -200,7 +250,7 @@ function progress(){
     $('.stop-marker span',b).textContent=state.done[i]?'✓':String(i+1).padStart(2,'0');
     const btn=$('.finish-stop',sections[i]);
     btn.setAttribute('aria-pressed',String(!!state.done[i]));
-    btn.textContent=state.done[i]?'✓ Stop complete · Undo':'Mark stop complete';
+    btn.textContent=state.done[i]?'✓ Stop complete · 10 XP · Undo':'Mark stop complete · +10 XP';
     if(!b.matches('.is-current'))$('small',b).textContent=state.done[i]?'Completed':'';
   });
   const trail=$('.journey-trail')||$('.journey-route svg');
@@ -218,7 +268,7 @@ function progress(){
   }
 }
 function complete(i,value){
-  state.done[i]=value;save();progress();
+  reward('done',i,value);progress();
   if(value&&motion())garden.animate([{boxShadow:'0 0 0 0 #ffc352'},{boxShadow:'0 0 30px 6px #ffc352'},{boxShadow:'none'}],{duration:1300});
 }
 const current=()=>sections.findIndex(s=>!s.hidden);
@@ -254,7 +304,7 @@ sections.forEach((section,i)=>{
       const k=j;
       const day=add('label','day','<input type="checkbox"> Day '+(k+1)+' · Read for ten minutes');
       const input=$('input',day);input.checked=!!state.week[k];
-      input.onchange=()=>{state.week[k]=input.checked;save();weekly()};
+      badge(day,'week',k);input.onchange=()=>{reward('week',k,input.checked);weekly()};
       group.append(day);parent.append(group);parent.classList.add('week-item');
     }else{parent.hidden=true;parent.after(group)}
     for(const a of all('a.bible-link',parent)){
@@ -266,21 +316,25 @@ sections.forEach((section,i)=>{
     week.after(add('div','week-count'));
     const task=add('label','day','<input type="checkbox"> Reflect on one thing you discovered.');
     const input=$('input',task);input.checked=!!state.week[3];
-    input.onchange=()=>{state.week[3]=input.checked;save();weekly()};
+    badge(task,'week',3);input.onchange=()=>{reward('week',3,input.checked);weekly()};
     all('ul',body).at(-1).after(task);weekly();
   }
   const [q,ref,answer]=reveals[i];
   const reveal=add('div','wonder','<span class="eyeline">Tap to explore</span>');
   passage(reveal,ref,'https://www.biblegateway.com/passage/?search='+encodeURIComponent(ref)+'&version=NKJV','r'+i,q,answer);
+  badge($('.eyeline',reveal),'explored',i);
+  const questionCard=$('details',reveal);
+  questionCard.addEventListener('toggle',()=>{if(questionCard.open)reward('explored',i)});
   const mid=$('h3',body);
   if(mid)mid.before(reveal);else body.append(reveal);
-  if(i===2)body.append(choices('In whose image did God create human beings?',['The angels’','His own','The animals’'],1,'Genesis 1:27 says God made humanity in His own image.'));
-  if(i===7)body.append(choices('Who shows us what the Father is like?',['Philip','John','Jesus'],2,'John 14:9 says that seeing Jesus is seeing the Father.'));
+  if(i===2)body.append(choices('In whose image did God create human beings?',['The angels’','His own','The animals’'],1,'Genesis 1:27 says God made humanity in His own image.',0));
+  if(i===7)body.append(choices('Who shows us what the Father is like?',['Philip','John','Jesus'],2,'John 14:9 says that seeing Jesus is seeing the Father.',1));
   const keep=add('aside','discovery','<span class="eyeline">Something to remember</span><p class="excerpt">'+quotes[i]+'</p><button data-save-line>Save to My Notes</button>');
   body.append(keep);
   const tools=add('div','stop-actions','<button class="finish-stop"></button><button class="see-map">View map ↑</button>');
   $('.finish-stop',tools).onclick=()=>complete(i,!state.done[i]);
   $('.see-map',tools).onclick=()=>{$('.journey-map').scrollIntoView({block:'start',behavior:motion()?'smooth':'instant'});stops[i].focus({preventScroll:true})};
+  tools.append(add('span','xp-total'));
   body.append(tools);
   all(':scope > p,:scope > h3,:scope > aside,:scope > .choices,:scope > .wonder',body).forEach(el=>observer?.observe(el));
 });
@@ -292,5 +346,5 @@ $('#continue-section').addEventListener('click',()=>{
   const i=current();if(i>=0)complete(i,true);
   if(i===8)$('#completion').classList.add('celebrate');
 },true);
-progress();
+paintXP();progress();
 })();

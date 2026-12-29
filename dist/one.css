@@ -75,3 +75,24 @@
 @keyframes rise{from{opacity:.25;transform:translateY(8px)}}
 }
 @media print{.voice,.stop-actions,.vista,.discovery button,.option,.answer{display:none!important}}
+.xp-meter{margin:0 1.4rem 1.25rem;background:var(--sand);border:1px solid var(--line);border-radius:14px;font-size:1rem}
+.xp-meter summary{display:flex;align-items:center;gap:.9rem;list-style:none;cursor:pointer;padding:.85rem 1rem;font-weight:600}
+.xp-meter summary::-webkit-details-marker{display:none}
+.xp-meter summary:after{content:'+';font-size:1.35rem;line-height:1}
+.xp-meter[open] summary:after{content:'−'}
+.xp-meter progress{flex:1;min-width:0;height:10px;appearance:none;border:none;border-radius:12px;overflow:hidden;background:var(--line)}
+.xp-meter progress::-webkit-progress-bar{background:var(--line)}
+.xp-meter progress::-webkit-progress-value{background:var(--sage);transition:width .3s}
+.xp-meter progress::-moz-progress-bar{background:var(--sage)}
+.xp-meter>div{padding:0 1rem 1rem}
+.xp-row{display:flex;justify-content:space-between;gap:.8rem;border-top:1px solid var(--line);padding:.55rem 0}
+.xp-row b,.xp-badge,.xp-total{white-space:nowrap}
+.xp-help{margin:.4rem 0 0;line-height:1.4;color:var(--sage)}
+.xp-badge{display:inline-block;padding:.25rem .6rem;background:#faeac0;color:#674513;font:700 .88rem/1.25 'Source Sans 3',Arial,sans-serif;letter-spacing:0;border-radius:32px;vertical-align:middle}
+.eyeline .xp-badge{margin-left:.65rem}
+.day .xp-badge{margin-left:auto}
+.xp-badge.earned{background:#d6eadc;color:#184b35}
+.xp-total{align-self:center;font-weight:600;color:var(--accent);font-size:1.1rem}
+.xp-notice{position:fixed;bottom:calc(1.5rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#153f39;color:#fff6db;padding:.7rem 1.3rem;border-radius:2rem;pointer-events:none;box-shadow:0 5px 20px #081c2933;border:1px solid #e5c473;z-index:90;font:600 1.1rem/1.5 'Source Sans 3',Arial,sans-serif;white-space:nowrap}
+@media(max-width:540px){.xp-meter{margin:0 .7rem .9rem}.xp-meter summary{gap:.5rem;padding:.8rem;flex-wrap:wrap}.xp-meter progress{flex-basis:100%;order:3}.xp-meter summary span{margin-left:auto}.day{gap:.5rem}.xp-total{width:100%;text-align:center}}
+@media print{.xp-notice,.xp-badge,.xp-total{display:none!important}}
