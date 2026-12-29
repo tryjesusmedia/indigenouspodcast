@@ -32,6 +32,12 @@
 <meta name="twitter:image:alt" content="Indigenous Podcast logo">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://indigenouspodcast.org/#organization", "name": "Indigenous Podcast", "url": "https://indigenouspodcast.org/", "logo": {"@type": "ImageObject", "url": "https://indigenouspodcast.org/assets/indigenous-podcast-logo.webp", "width": 1000, "height": 1000}, "sameAs": ["https://www.youtube.com/@IndigenousTalks"]}, {"@type": "WebSite", "@id": "https://indigenouspodcast.org/#website", "name": "Indigenous Podcast", "url": "https://indigenouspodcast.org/", "inLanguage": "en", "publisher": {"@id": "https://indigenouspodcast.org/#organization"}}, {"@type": "WebPage", "@id": "https://indigenouspodcast.org/#webpage", "url": "https://indigenouspodcast.org/", "name": "Free Bible Study Guides for Native Readers", "description": "Explore 30 free Bible study guides for Native American and Indigenous readers. Discover the Creator, Jesus, prayer, and faith while honoring your Native identity.", "inLanguage": "en", "isPartOf": {"@id": "https://indigenouspodcast.org/#website"}, "about": {"@id": "https://indigenouspodcast.org/#organization"}}]}</script>
 <!-- seo:end -->
+<link rel="manifest" href="/podcast.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/ip-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Indigenous Podcast">
+<link rel="stylesheet" href="/podcast-app.css">
+<script src="/podcast-app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,7 +47,8 @@
         <img src="assets/indigenous-podcast-logo.webp" width="100" height="100" alt="Indigenous Podcast">
         <span aria-hidden="true">Indigenous<br>Podcast</span>
       </a>
-      <nav aria-label="Main navigation">
+      <button id="ip-install" type="button" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Install App</button>
+<nav aria-label="Main navigation">
         <a href="#get-guides">Read the Guides</a>
         <a href="#about-us">About Us</a>
         <a href="#questions">Questions</a>
